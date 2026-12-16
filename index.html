@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Hasini Bobbala — 2026 Year in Review. The year the dots connected: from software engineering to NSF-funded research at the University of North Texas." />
+<link rel="icon" href="data:," />
+<title>Hasini Bobbala — 2026 Year in Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --ink:#07111f; --ink2:#0a1a2e; --panel:#0d2138; --panel2:#10283f;
+  --cream:#f6f0e3; --muted:#c3cede; --faint:#93a7bd;
+  --gold:#e3c07f; --gold2:#c9a45c; --teal:#4fd8c4; --teal-dim:#2a9d8f;
+  --line:rgba(227,192,127,.22); --line2:rgba(195,206,222,.16);
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Manrope",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sans);line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+::selection{background:var(--gold);color:var(--ink)}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+.eyebrow{color:var(--teal);font-family:var(--mono);font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;margin:0 0 14px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(2.4rem,6vw,4rem)}
+h2 em,h1 em{font-style:italic;color:var(--gold)}
+.lede{color:var(--muted);font-size:1.08rem;max-width:42rem}
+section{padding:96px 0;position:relative}
+.rule{height:1px;background:linear-gradient(90deg,var(--gold2),transparent);border:0;margin:0}
+
+/* progress + nav */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));z-index:60}
+nav.chapters{position:sticky;top:0;z-index:50;background:rgba(7,17,31,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+nav.chapters .wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+nav.chapters .brand{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--cream);text-decoration:none;margin-right:auto;padding:8px 4px}
+nav.chapters .brand span{color:var(--gold);font-style:italic}
+nav.chapters a.navlink{color:var(--muted);text-decoration:none;font-size:.86rem;font-weight:600;padding:10px 12px;border-radius:999px}
+nav.chapters a.navlink:hover,nav.chapters a.navlink.active{color:var(--ink);background:var(--gold)}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:56px 0 48px;overflow:hidden;
+  background:linear-gradient(90deg,rgba(7,17,31,.96) 0%,rgba(7,17,31,.78) 46%,rgba(7,17,31,.25) 100%),url(assets/hero-constellation.webp) center right/cover no-repeat,var(--ink)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);margin-bottom:5vh}
+.hero-top .mono{color:var(--gold)}
+.hero h1{font-size:clamp(3.6rem,11vw,7.6rem);letter-spacing:-.01em}
+.hero .year{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--gold);font-size:clamp(2rem,6vw,3.9rem);line-height:1.1;margin:6px 0 0}
+.hero .tagline{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--cream);max-width:36rem;margin:26px 0 0;font-weight:500}
+.hero .sub{color:var(--muted);max-width:36rem;margin:12px 0 0}
+.arc{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:34px 0 0;font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.arc b{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;color:var(--cream);background:rgba(13,33,56,.55)}
+.arc b:last-child{border-color:var(--gold);color:var(--gold)}
+.arc i{color:var(--teal);font-style:normal}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:999px;font-weight:800;font-size:.95rem;text-decoration:none;border:1px solid var(--gold);transition:transform .2s,background .2s,color .2s}
+.btn.solid{background:var(--gold);color:var(--ink)}
+.btn.solid:hover{background:var(--teal);border-color:var(--teal);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px)}
+.scroll-cue{margin-top:4vh;color:var(--faint);display:flex;align-items:center;gap:12px}
+.scroll-cue .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+
+/* stats */
+.stats{background:linear-gradient(180deg,var(--ink),var(--ink2));padding:72px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line2);border-radius:20px;overflow:hidden;background:rgba(13,33,56,.5)}
+.stat{padding:30px 22px;border-right:1px solid var(--line2)}
+.stat:last-child{border-right:0}
+.stat .num{font-family:var(--serif);font-size:clamp(2.4rem,4.6vw,3.6rem);font-weight:700;color:var(--gold);line-height:1}
+.stat .num small{font-size:.55em;color:var(--teal)}
+.stat p{color:var(--muted);font-size:.88rem;margin:10px 0 0;line-height:1.5}
+.stats-note{color:var(--faint);margin:18px 2px 0;font-size:.9rem}
+
+/* chapters */
+.chapter{display:grid;grid-template-columns:180px 1fr;gap:40px;padding:64px 0;border-top:1px solid var(--line2)}
+.chapter:first-of-type{border-top:0}
+.chapter .ghost{font-family:var(--serif);font-size:7rem;font-weight:700;line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(227,192,127,.5)}
+.chapter .when{color:var(--teal);margin-top:14px}
+.chapter h3{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:6px}
+.chapter .role{color:var(--gold);font-weight:700;margin:0 0 16px}
+.chapter p{color:var(--muted);max-width:44rem;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:7px 13px}
+.chip.hot{border-color:var(--teal-dim);color:var(--teal)}
+
+/* timeline */
+#timeline{background:var(--ink2)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 8px}
+.filter{background:transparent;border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:11px 20px;font-weight:700;font-size:.9rem}
+.filter:hover{border-color:var(--gold);color:var(--cream)}
+.filter[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+#filter-status{color:var(--faint);font-size:.9rem;margin:10px 0 26px}
+.tl{position:relative;margin:0;padding:0;list-style:none}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--teal),var(--gold2),transparent)}
+.tl li{position:relative;padding:0 0 30px 52px;transition:opacity .35s,transform .35s}
+.tl li::before{content:"";position:absolute;left:4px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--ink2);border:2px solid var(--gold)}
+.tl li.research::before{border-color:var(--teal)}
+.tl li.hidden{display:none}
+.tl .date{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.tl h3{font-size:1.65rem;margin:4px 0 6px}
+.tl p{color:var(--muted);margin:0;max-width:44rem}
+.tl .cat{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin-left:10px;vertical-align:middle;white-space:nowrap}
+
+/* projects */
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px}
+.project{border:1px solid var(--line2);border-radius:24px;padding:38px 34px;background:linear-gradient(160deg,var(--panel),rgba(13,33,56,.35));position:relative;overflow:hidden}
+.project::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(79,216,196,.18),transparent 70%)}
+.project .pnum{font-family:var(--mono);color:var(--teal);font-size:.75rem;letter-spacing:.24em}
+.project h3{font-size:2.15rem;margin:14px 0 12px;position:relative;z-index:1}
+.project p{color:var(--muted);position:relative;z-index:1}
+.project .metric{font-family:var(--serif);font-size:3.4rem;font-weight:700;color:var(--gold);line-height:1;margin:24px 0 4px;position:relative;z-index:1}
+.project .metric-label{color:var(--faint);font-size:.9rem;margin:0 0 8px;position:relative;z-index:1}
+.project .more{display:none;border-top:1px dashed var(--line);margin-top:20px;padding-top:18px;position:relative;z-index:1}
+.project .more.open{display:block}
+.project .more p{margin:0}
+.toggle{background:none;border:0;color:var(--teal);font-weight:800;font-size:.92rem;padding:12px 0;position:relative;z-index:1}
+.toggle:hover{color:var(--gold)}
+
+/* skills */
+#skills{background:linear-gradient(180deg,var(--ink2),var(--ink))}
+.skill-layout{display:grid;grid-template-columns:1.25fr .9fr;gap:44px;margin-top:44px;align-items:start}
+.nodes{display:flex;flex-wrap:wrap;gap:12px}
+.node{background:rgba(13,33,56,.7);border:1px solid var(--line2);color:var(--cream);border-radius:999px;padding:13px 22px;font-weight:700;font-size:.95rem;transition:all .2s}
+.node::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:10px;vertical-align:middle}
+.node:nth-child(3n)::before{background:var(--gold)}
+.node:hover{border-color:var(--gold);transform:translateY(-2px)}
+.node[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.node[aria-pressed="true"]::before{background:var(--ink)}
+.skill-detail{border:1px solid var(--line);border-radius:20px;padding:30px;background:rgba(13,33,56,.55);min-height:190px}
+.skill-detail h3{font-size:2rem;color:var(--gold)}
+.skill-detail p{color:var(--muted);margin:10px 0 0}
+.onrepeat{margin-top:56px;border-top:1px solid var(--line2);padding-top:40px}
+.onrepeat ol{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.onrepeat li{border:1px solid var(--line2);border-radius:16px;padding:20px 18px;background:rgba(13,33,56,.45)}
+.onrepeat .rank{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--teal)}
+.onrepeat b{display:block;font-size:1.05rem;margin-top:4px}
+.onrepeat span{color:var(--faint);font-size:.84rem}
+
+/* lessons */
+.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+.lesson{padding:34px 30px;border-top:2px solid var(--gold2);background:rgba(13,33,56,.4);border-radius:0 0 20px 20px}
+.lesson:nth-child(2){border-top-color:var(--teal)}
+.lesson .n{font-family:var(--mono);color:var(--faint);font-size:.75rem;letter-spacing:.24em}
+.lesson h3{font-size:1.7rem;margin:12px 0 10px}
+.lesson p{color:var(--muted);margin:0;font-size:.96rem}
+
+/* word picker + 2027 */
+#next{background:var(--ink2)}
+.word-row{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0}
+.word{background:transparent;border:1px solid var(--line);color:var(--cream);font-family:var(--serif);font-style:italic;font-size:1.45rem;font-weight:600;border-radius:999px;padding:14px 34px;transition:all .2s}
+.word:hover{border-color:var(--teal);transform:translateY(-2px)}
+.word[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--ink)}
+.word-card{border:1px solid var(--line);border-radius:24px;padding:42px;background:linear-gradient(150deg,var(--panel2),rgba(13,33,56,.3));text-align:center}
+.word-card .big{font-family:var(--serif);font-style:italic;font-size:clamp(3rem,9vw,5.5rem);color:var(--gold);line-height:1;margin:8px 0}
+.word-card p{color:var(--muted);max-width:34rem;margin:0 auto}
+.copy-btn{margin-top:26px;background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:13px 26px;font-weight:800}
+.copy-btn:hover{background:var(--gold);color:var(--ink)}
+.goals{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.goal{border:1px solid var(--line2);border-radius:18px;padding:26px 22px}
+.goal .when{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.goal h3{font-size:1.45rem;margin:10px 0 8px}
+.goal p{color:var(--muted);font-size:.92rem;margin:0}
+
+/* closing */
+.closing{text-align:center;padding:120px 0 90px;background:linear-gradient(0deg,rgba(7,17,31,.94),rgba(7,17,31,.72)),url(assets/hero-constellation.webp) center/cover no-repeat}
+.closing h2{font-size:clamp(3rem,9vw,6rem)}
+.closing .lede{margin:22px auto 0}
+.closing .cta-row{justify-content:center}
+.caption-box{max-width:640px;margin:48px auto 0;border:1px dashed var(--line);border-radius:18px;padding:26px;background:rgba(7,17,31,.72);text-align:left}
+.caption-box p{color:var(--muted);font-size:.94rem;margin:10px 0 0}
+footer{border-top:1px solid var(--line2);padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--faint);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{padding:8px 4px}
+
+/* reveal */
+.reveal{opacity:1;transform:none}
+.reveal.pending{opacity:1;transform:translateY(14px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal,.reveal.pending{opacity:1;transform:none;transition:none}
+  .scroll-cue .dot{animation:none}
+  *{transition:none!important}
+}
+@media (max-width:900px){
+  section{padding:68px 0}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat{border-bottom:1px solid var(--line2)}
+  .stat:nth-child(2n){border-right:0}
+  .stat:last-child{grid-column:span 2;border-bottom:0}
+  .chapter{grid-template-columns:1fr;gap:10px;padding:48px 0}
+  .chapter .ghost{font-size:4.2rem}
+  .chapter .when{margin-top:2px}
+  .projects,.lessons,.skill-layout{grid-template-columns:1fr}
+  .onrepeat ol{grid-template-columns:repeat(2,1fr)}
+  .onrepeat li:last-child{grid-column:span 2}
+  .goals{grid-template-columns:1fr 1fr}
+  .hero{background:linear-gradient(180deg,rgba(7,17,31,.9),rgba(7,17,31,.62) 60%,rgba(7,17,31,.9)),url(assets/hero-constellation.webp) center/cover no-repeat,var(--ink)}
+  .hero-top{margin-bottom:5vh}
+  .word-card{padding:34px 22px}
+}
+@media (max-width:520px){
+  .wrap{padding:0 20px}
+  .goals{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center}
+  .tl li{padding-left:44px}
+  .tl .cat{display:inline-block;margin:8px 0 0}
+  nav.chapters a.navlink{padding:9px 10px;font-size:.85rem}
+  nav.chapters .brand{display:none}
+  nav.chapters .wrap{justify-content:space-between;gap:2px}
+  .project{padding:30px 24px}
+  .arc i{display:none}
+  .arc{gap:8px}
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="hero" id="top">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="mono">2026 &middot; Year in Review</span>
+      <span class="mono">Univ. of North Texas &middot; CS + AI</span>
+    </div>
+    <p class="eyebrow">The year the dots connected</p>
+    <h1>Hasini<br />Bobbala</h1>
+    <p class="year">2026, in review.</p>
+    <p class="tagline">From building data pipelines to asking bigger research questions — this was the year my work found its direction.</p>
+    <p class="sub">B.S. Computer Science with a minor in AI at the University of North Texas, expected May 2027. Software engineer, data builder, and now research assistant.</p>
+    <div class="arc" aria-label="The story arc of 2026">
+      <b>Builder</b><i aria-hidden="true">&rarr;</i><b>Engineer</b><i aria-hidden="true">&rarr;</i><b>Researcher</b><i aria-hidden="true">&rarr;</i><b>2027 Launch</b>
+    </div>
+    <div class="cta-row">
+      <a class="btn solid" href="#story">Explore the story &darr;</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/hasinibobbala/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+    <p class="scroll-cue"><span class="dot" aria-hidden="true"></span><span class="mono">Scroll &middot; four chapters, one direction</span></p>
+  </div>
+</header>
+
+<nav class="chapters" aria-label="Chapters">
+  <div class="wrap">
+    <a class="brand" href="#top">HB <span>&rsquo;26</span></a>
+    <a class="navlink" href="#story">Story</a>
+    <a class="navlink" href="#timeline">Timeline</a>
+    <a class="navlink" href="#projects">Projects</a>
+    <a class="navlink" href="#skills">Skills</a>
+    <a class="navlink" href="#next">2027</a>
+  </div>
+</nav>
+
+<section class="stats" aria-label="2026 by the numbers">
+  <div class="wrap">
+    <p class="eyebrow reveal">2026, by the numbers</p>
+    <div class="stats-grid reveal">
+      <div class="stat"><div class="num"><span data-count="3.6" data-decimals="1">3.6</span></div><p>GPA at UNT — B.S. Computer Science, minor in AI</p></div>
+      <div class="stat"><div class="num"><span data-count="30">30</span><small>+</small></div><p>patents analyzed in my patent landscape project</p></div>
+      <div class="stat"><div class="num"><small>~</small><span data-count="40">40</span><small>%</small></div><p>fewer manual deployment steps on my data platform</p></div>
+      <div class="stat"><div class="num"><span data-count="15">15</span><small>+</small></div><p>claims drafted in a patent application I prepared</p></div>
+      <div class="stat"><div class="num"><span data-count="2">2</span></div><p>professional certificates earned in 2026 — Google &amp; IBM</p></div>
+    </div>
+    <p class="stats-note reveal">Numbers tell you what happened. The chapters below tell you what it meant.</p>
+  </div>
+</section>
+
+<main>
+<section id="story">
+  <div class="wrap">
+    <p class="eyebrow reveal">Chapter by chapter</p>
+    <h2 class="reveal">Three roles.<br /><em>One direction.</em></h2>
+    <p class="lede reveal" style="margin-top:18px">I didn&rsquo;t set out to collect titles this year. I set out to get better at turning messy data into decisions people can trust — and each chapter taught me a different part of that craft.</p>
+
+    <article class="chapter reveal">
+      <div><div class="ghost" aria-hidden="true">01</div><p class="when mono">UNT &middot; Class of 2027</p></div>
+      <div>
+        <h3>The Builder</h3>
+        <p class="role">B.S. Computer Science, Minor in AI — University of North Texas</p>
+        <p>At UNT I&rsquo;m completing a B.S. in Computer Science with a minor in Artificial Intelligence, holding a 3.6 GPA and graduating in May 2027.</p>
+        <p>In 2026 I added two professional certificates — the <strong style="color:var(--cream)">Google Data Analytics Professional Certificate</strong> and the <strong style="color:var(--cream)">IBM Data Science Professional Certificate</strong> — because I wanted my foundations in analysis and data science to be as deliberate as my coursework.</p>
+        <div class="chips"><span class="chip hot">Expected May 2027</span><span class="chip">GPA 3.6 / 4.0</span><span class="chip">Google Data Analytics &rsquo;26</span><span class="chip">IBM Data Science &rsquo;26</span></div>
+      </div>
+    </article>
+
+    <article class="chapter reveal">
+      <div><div class="ghost" aria-hidden="true">02</div><p class="when mono">Jan 2025 &ndash; Jun 2026</p></div>
+      <div>
+        <h3>The Engineer</h3>
+        <p class="role">Software Engineer — Attawheed Foundation</p>
+        <p>I joined Attawheed Foundation as a Software Engineering Intern in January 2025, and by June 2025 I had stepped into a full Software Engineer role, which I held through June 2026. That step up is still the milestone I&rsquo;m proudest of. An internship asks you to learn; an engineering role asks you to be relied on.</p>
+        <p>Day to day, I built with <strong style="color:var(--cream)">Python and pandas</strong>, processed data with <strong style="color:var(--cream)">PySpark on Databricks</strong>, queried with <strong style="color:var(--cream)">SQL</strong>, and built the dashboards that presented the results. The part nobody sees mattered just as much: validating the data before it reached a chart.</p>
+        <div class="chips"><span class="chip hot">Intern &rarr; Engineer</span><span class="chip">Python / pandas</span><span class="chip">PySpark &middot; Databricks</span><span class="chip">SQL</span><span class="chip">Dashboards</span><span class="chip">Data validation</span></div>
+      </div>
+    </article>
+
+    <article class="chapter reveal">
+      <div><div class="ghost" aria-hidden="true">03</div><p class="when mono">From Dec 2026</p></div>
+      <div>
+        <h3>The Researcher</h3>
+        <p class="role">Research Assistant — UNT, under Professor Dr. Dipakkumar Pravin</p>
+        <p>In December 2026 I began a new chapter as a Research Assistant at UNT, working under <strong style="color:var(--cream)">Professor Dr. Dipakkumar Pravin</strong> in support of NSF-funded <strong style="color:var(--cream)">KMID</strong> research — knowledge management for emergency management, where getting the right information to the right people can genuinely matter.</p>
+        <p>My work supports the team through literature review, survey planning, and reviewing manuscript drafts with analytical questions and comments. Engineering taught me to build answers; research is teaching me to interrogate the questions first.</p>
+        <div class="chips"><span class="chip hot">NSF-funded KMID research</span><span class="chip">Literature review</span><span class="chip">Survey planning</span><span class="chip">Manuscript review</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+    <p class="eyebrow reveal">Interactive timeline</p>
+    <h2 class="reveal">The moments<br /><em>that mattered.</em></h2>
+    <p class="lede reveal" style="margin-top:18px">Filter the year by the kind of growth you care about — engineering, research, learning, or the builds in between.</p>
+    <div class="filters reveal" role="group" aria-label="Filter timeline moments">
+      <button class="filter" data-filter="all" aria-pressed="true">All moments</button>
+      <button class="filter" data-filter="engineering" aria-pressed="false">Engineering</button>
+      <button class="filter" data-filter="research" aria-pressed="false">Research</button>
+      <button class="filter" data-filter="learning" aria-pressed="false">Learning</button>
+      <button class="filter" data-filter="projects" aria-pressed="false">Projects</button>
+    </div>
+    <p id="filter-status" aria-live="polite">Showing all 8 moments.</p>
+    <ol class="tl">
+      <li data-cat="engineering">
+        <span class="date">Prologue &middot; Jan&ndash;Jun 2025</span>
+        <h3>The internship that started it<span class="cat">Engineering</span></h3>
+        <p>Software Engineering Intern at Attawheed Foundation — where production code stopped being a classroom concept.</p>
+      </li>
+      <li data-cat="engineering">
+        <span class="date">Jun 2025 &ndash; Jun 2026</span>
+        <h3>Intern &rarr; Software Engineer<span class="cat">Engineering</span></h3>
+        <p>Promoted into a full engineering role: Python/pandas pipelines, PySpark and Databricks processing, SQL, dashboards, and validation.</p>
+      </li>
+      <li data-cat="learning">
+        <span class="date">2026</span>
+        <h3>Google Data Analytics Certificate<span class="cat">Learning</span></h3>
+        <p>Formalized the analyst&rsquo;s craft — asking the right question, cleaning and analyzing data, and telling its story clearly.</p>
+      </li>
+      <li data-cat="learning">
+        <span class="date">2026</span>
+        <h3>IBM Data Science Certificate<span class="cat">Learning</span></h3>
+        <p>Deepened the data-science toolkit behind the dashboards: statistics, modeling, and machine-learning fundamentals.</p>
+      </li>
+      <li data-cat="projects">
+        <span class="date">Featured build</span>
+        <h3>Scalable Data Platform + LLM Insight Assistant<span class="cat">Projects</span></h3>
+        <p>Databricks, Spark SQL and Delta Lake under the hood; an OpenAI-powered assistant on top; GitHub Actions CI/CD cutting manual deployment steps by ~40%.</p>
+      </li>
+      <li data-cat="projects">
+        <span class="date">Featured build</span>
+        <h3>AI Code Review Agent + Patent Landscape<span class="cat">Projects</span></h3>
+        <p>Analyzed 30+ patents and drafted a patent application with 15+ claims — AI reasoning applied to how software itself gets reviewed and protected.</p>
+      </li>
+      <li data-cat="research" class="research">
+        <span class="date">Dec 2026</span>
+        <h3>Research Assistant, UNT<span class="cat">Research</span></h3>
+        <p>Joined Professor Dr. Dipakkumar Pravin&rsquo;s team supporting NSF-funded KMID emergency-management and knowledge-management research.</p>
+      </li>
+      <li data-cat="learning">
+        <span class="date">May 2027 &middot; Ahead</span>
+        <h3>Graduation — B.S. Computer Science<span class="cat">Learning</span></h3>
+        <p>The next dot on the map: completing my degree with a minor in AI at the University of North Texas.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow reveal">Project showcase</p>
+    <h2 class="reveal">Built to be <em>used,</em><br />not just demoed.</h2>
+    <div class="projects">
+      <article class="project reveal">
+        <span class="pnum">PROJECT — 01</span>
+        <h3>Scalable Data Platform + LLM Insight Assistant</h3>
+        <p>A data platform that pairs serious engineering with a conversational layer: pipelines on Databricks with Spark SQL and Delta Lake, an LLM insight assistant powered by the OpenAI API, and GitHub Actions CI/CD keeping releases repeatable.</p>
+        <div class="metric">~40%</div>
+        <p class="metric-label">fewer manual deployment steps</p>
+        <div class="chips"><span class="chip">Databricks</span><span class="chip">Spark SQL</span><span class="chip">Delta Lake</span><span class="chip">OpenAI API</span><span class="chip">GitHub Actions</span></div>
+        <button class="toggle" aria-expanded="false" data-toggle="more-1">What this taught me +</button>
+        <div class="more" id="more-1"><p>Automation is a design decision, not an afterthought. Every manual step I removed was a future mistake that could never happen — and the LLM layer only earned trust because the data underneath it was validated first.</p></div>
+      </article>
+      <article class="project reveal">
+        <span class="pnum">PROJECT — 02</span>
+        <h3>AI Code Review Agent + Patent Landscape Analysis</h3>
+        <p>An AI agent that reasons about code quality, paired with a landscape analysis of the patent space around it. I studied how existing inventions were claimed, then drafted a patent application of my own.</p>
+        <div class="metric">30+ <span style="font-size:.45em;color:var(--teal)">patents</span></div>
+        <p class="metric-label">analyzed &middot; application drafted with 15+ claims</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">LLM reasoning</span><span class="chip">Static analysis</span><span class="chip">Patent drafting</span></div>
+        <button class="toggle" aria-expanded="false" data-toggle="more-2">What this taught me +</button>
+        <div class="more" id="more-2"><p>Reading 30+ patents taught me to think like an examiner: what exactly is new here, and can you prove it? That precision — claim by claim — is the same discipline good code review demands.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <p class="eyebrow reveal">Skills constellation</p>
+    <h2 class="reveal">Tap a skill.<br /><em>See where I used it.</em></h2>
+    <p class="lede reveal" style="margin-top:18px">Every skill below earned its place in real work this year. Select one to see where I used it.</p>
+    <div class="skill-layout reveal">
+      <div class="nodes" role="group" aria-label="Skills">
+        <button class="node" aria-pressed="true" data-skill="Python" data-note="My primary language — from pandas pipelines at Attawheed Foundation to the AI code review agent and data platform builds.">Python</button>
+        <button class="node" aria-pressed="false" data-skill="SQL" data-note="The language of the dashboard: querying, joining, and validating the data behind decisions at Attawheed Foundation.">SQL</button>
+        <button class="node" aria-pressed="false" data-skill="PySpark" data-note="Large-scale data processing on Databricks, both in my engineering role and in my scalable data platform project.">PySpark</button>
+        <button class="node" aria-pressed="false" data-skill="Databricks" data-note="Home of my pipelines and platform work — Spark SQL, Delta Lake, and repeatable, automated deployments.">Databricks</button>
+        <button class="node" aria-pressed="false" data-skill="scikit-learn" data-note="My machine-learning toolkit, sharpened by the IBM Data Science certificate and my AI minor at UNT.">scikit-learn</button>
+        <button class="node" aria-pressed="false" data-skill="Tableau" data-note="Turning validated data into dashboards people can read at a glance — the last mile of every analysis.">Tableau</button>
+        <button class="node" aria-pressed="false" data-skill="Docker" data-note="Packaging work so it runs the same everywhere — part of building software that survives the hand-off.">Docker</button>
+        <button class="node" aria-pressed="false" data-skill="CI/CD" data-note="GitHub Actions pipelines that cut manual deployment steps by ~40% on my data platform project.">CI/CD</button>
+        <button class="node" aria-pressed="false" data-skill="OpenAI API" data-note="Powering the LLM Insight Assistant — a conversational layer over validated, well-modeled data.">OpenAI API</button>
+        <button class="node" aria-pressed="false" data-skill="Delta Lake" data-note="Reliable, versioned data storage underneath my scalable platform — trust, built into the table format.">Delta Lake</button>
+      </div>
+      <div class="skill-detail" aria-live="polite">
+        <p class="mono" style="color:var(--teal);margin:0">Where it shone</p>
+        <h3 id="skill-name">Python</h3>
+        <p id="skill-note">My primary language — from pandas pipelines at Attawheed Foundation to the AI code review agent and data platform builds.</p>
+      </div>
+    </div>
+
+    <div class="onrepeat reveal">
+      <p class="eyebrow">On repeat in 2026</p>
+      <h2 style="font-size:clamp(1.9rem,4.5vw,2.8rem)">My top five <em>tools</em></h2>
+      <ol>
+        <li><span class="rank">#1</span><b>Python</b><span>pipelines &amp; agents</span></li>
+        <li><span class="rank">#2</span><b>SQL</b><span>questions, answered</span></li>
+        <li><span class="rank">#3</span><b>PySpark</b><span>data at scale</span></li>
+        <li><span class="rank">#4</span><b>Databricks</b><span>the platform</span></li>
+        <li><span class="rank">#5</span><b>Tableau</b><span>the story, visual</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="lessons">
+  <div class="wrap">
+    <p class="eyebrow reveal">Lessons learned</p>
+    <h2 class="reveal">What 2026<br /><em>taught me.</em></h2>
+    <div class="lessons">
+      <article class="lesson reveal">
+        <span class="n">LESSON — 01</span>
+        <h3>Validate before you visualize.</h3>
+        <p>A polished chart built on unchecked data is just a confident mistake. At Attawheed I learned to check the numbers before I made them pretty.</p>
+      </article>
+      <article class="lesson reveal">
+        <span class="n">LESSON — 02</span>
+        <h3>Automation is kindness to your future self.</h3>
+        <p>Cutting manual deployment steps by ~40% wasn&rsquo;t about speed. It was about removing the small, repeatable errors that quietly eat a team&rsquo;s week.</p>
+      </article>
+      <article class="lesson reveal">
+        <span class="n">LESSON — 03</span>
+        <h3>Good questions are a deliverable.</h3>
+        <p>Research flipped my instincts: before building the answer, interrogate the question. Literature review and manuscript critique made my engineering sharper, too.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <p class="eyebrow reveal">Try it &middot; Interactive</p>
+    <h2 class="reveal">Pick my word<br /><em>for 2027.</em></h2>
+    <p class="lede reveal" style="margin-top:18px">Every year in review ends with a promise. Choose the word you&rsquo;d send me into 2027 with — then copy the note and share it back with me.</p>
+    <div class="word-row reveal" role="group" aria-label="Choose a word for 2027">
+      <button class="word" aria-pressed="true" data-word="Launch" data-line="2027 is the year the degree becomes a career — graduating from UNT in May and stepping into my next chapter in data, AI, and software.">Launch</button>
+      <button class="word" aria-pressed="false" data-word="Build" data-line="More platforms, more agents, more tools people actually use. 2027 is for shipping — carefully, and in public.">Build</button>
+      <button class="word" aria-pressed="false" data-word="Discover" data-line="Deeper into the research questions: how knowledge moves when it matters most, with the KMID team at UNT.">Discover</button>
+      <button class="word" aria-pressed="false" data-word="Lead" data-line="From intern to engineer to researcher — 2027 is about owning bigger problems and bringing others along.">Lead</button>
+    </div>
+    <div class="word-card reveal" aria-live="polite">
+      <p class="mono" style="color:var(--teal);margin:0">Hasini&rsquo;s word for 2027</p>
+      <p class="big" id="word-big">Launch</p>
+      <p id="word-line">2027 is the year the degree becomes a career — graduating from UNT in May and stepping into my next chapter in data, AI, and software.</p>
+      <button class="copy-btn" id="copy-word" type="button">Copy this note</button>
+      <p id="copy-word-status" style="margin-top:14px;font-size:.88rem;color:var(--teal)" aria-live="polite"></p>
+    </div>
+
+    <div class="goals">
+      <article class="goal reveal"><span class="when">May 2027</span><h3>Graduate</h3><p>Complete my B.S. in Computer Science with a minor in AI at the University of North Texas.</p></article>
+      <article class="goal reveal"><span class="when">Research</span><h3>Go deeper</h3><p>Keep contributing to NSF-funded KMID research under Professor Dr. Dipakkumar Pravin.</p></article>
+      <article class="goal reveal"><span class="when">Craft</span><h3>Build in the open</h3><p>Keep shipping data and AI projects — and writing about what they teach me.</p></article>
+      <article class="goal reveal"><span class="when">Career</span><h3>Start the next chapter</h3><p>Take the next step in data, AI, or software engineering after graduation.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="closing" id="closing">
+  <div class="wrap">
+    <p class="eyebrow reveal">The closing slide</p>
+    <h2 class="reveal">2027,<br /><em>I&rsquo;m ready.</em></h2>
+    <p class="lede reveal">Builder. Engineer. Researcher. I graduate in May 2027 and I&rsquo;m looking for my next role in data, AI, or software after graduation. If that sounds like your team, I&rsquo;d love to talk.</p>
+    <div class="cta-row reveal">
+      <a class="btn solid" href="https://www.linkedin.com/in/hasinibobbala/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="btn ghost" href="mailto:hasinibobbala@my.unt.edu">hasinibobbala@my.unt.edu</a>
+    </div>
+    <div class="caption-box reveal">
+      <p class="mono" style="color:var(--gold);margin:0">Post it with this caption</p>
+      <p id="caption-text">2026: the year the dots connected. ✨ From Software Engineer at Attawheed Foundation, to two professional certificates (Google Data Analytics &amp; IBM Data Science), to Research Assistant at UNT supporting NSF-funded KMID research under Professor Dr. Dipakkumar Pravin — every chapter pointed the same direction. I built a data platform that cut manual deployment steps by ~40%, analyzed 30+ patents, and learned that good questions are a deliverable. B.S. Computer Science (AI minor), University of North Texas, May 2027. 2027, I&rsquo;m ready. #YearInReview #DataScience #AI #UNT</p>
+      <button class="copy-btn" id="copy-caption" type="button">Copy caption</button>
+      <p id="copy-caption-status" style="color:var(--teal);font-size:.88rem" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Hasini Bobbala &middot; 2026 Year in Review</span>
+    <span>University of North Texas &middot; CS + AI &middot; Expected May 2027</span>
+    <a href="#top">Back to top &uarr;</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* scroll progress */
+  var bar = document.getElementById("progress");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* reveal on scroll */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          e.target.classList.remove("pending");
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold: 0.05, rootMargin: "0px 0px 12% 0px"});
+    revealEls.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top > window.innerHeight * 0.92) el.classList.add("pending");
+      else el.classList.add("in");
+      io.observe(el);
+    });
+    /* Safety net: anything that reaches the viewport becomes visible,
+       even if the observer misses it (resize, full-page capture, fast scroll). */
+    var sweep = setInterval(function(){
+      var remaining = document.querySelectorAll(".reveal.pending");
+      if (!remaining.length) { clearInterval(sweep); return; }
+      remaining.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 1.05 && r.bottom > 0) {
+          el.classList.remove("pending");
+          el.classList.add("in");
+        }
+      });
+    }, 600);
+  }
+
+  /* animated counters */
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute("data-count"));
+    var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    if (reduced) { el.textContent = target.toFixed(decimals); return; }
+    var start = null, dur = 1600;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(decimals);
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target.toFixed(decimals);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window) {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { animateCount(e.target); cio.unobserve(e.target); }
+      });
+    }, {threshold: 0.5});
+    counters.forEach(function(el){ cio.observe(el); });
+  } else {
+    counters.forEach(animateCount);
+  }
+
+  /* timeline filter */
+  var filters = document.querySelectorAll(".filter");
+  var moments = document.querySelectorAll(".tl li");
+  var status = document.getElementById("filter-status");
+  filters.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filters.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      var f = btn.getAttribute("data-filter");
+      var shown = 0;
+      moments.forEach(function(li){
+        var match = f === "all" || li.getAttribute("data-cat") === f;
+        li.classList.toggle("hidden", !match);
+        if (match) shown++;
+      });
+      status.textContent = f === "all"
+        ? "Showing all " + shown + " moments."
+        : "Showing " + shown + " " + btn.textContent.trim().toLowerCase() + " moment" + (shown === 1 ? "" : "s") + ".";
+    });
+  });
+
+  /* project expanders */
+  document.querySelectorAll("[data-toggle]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var panel = document.getElementById(btn.getAttribute("data-toggle"));
+      var open = panel.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "What this taught me −" : "What this taught me +";
+    });
+  });
+
+  /* skills constellation */
+  var skillName = document.getElementById("skill-name");
+  var skillNote = document.getElementById("skill-note");
+  document.querySelectorAll(".node").forEach(function(node){
+    node.addEventListener("click", function(){
+      document.querySelectorAll(".node").forEach(function(n){ n.setAttribute("aria-pressed","false"); });
+      node.setAttribute("aria-pressed","true");
+      skillName.textContent = node.getAttribute("data-skill");
+      skillNote.textContent = node.getAttribute("data-note");
+    });
+  });
+
+  /* word picker */
+  var wordBig = document.getElementById("word-big");
+  var wordLine = document.getElementById("word-line");
+  var currentWord = "Launch";
+  document.querySelectorAll(".word").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".word").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      currentWord = btn.getAttribute("data-word");
+      wordBig.textContent = currentWord;
+      wordLine.textContent = btn.getAttribute("data-line");
+      document.getElementById("copy-word-status").textContent = "";
+    });
+  });
+
+  /* copy helpers */
+  function copyText(text, statusEl, doneMsg){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); statusEl.textContent = doneMsg; }
+      catch (e) { statusEl.textContent = "Copy didn't work here — select the text above to copy it manually."; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){
+        statusEl.textContent = doneMsg;
+      }, fallback);
+    } else { fallback(); }
+  }
+  document.getElementById("copy-word").addEventListener("click", function(){
+    var note = "My word for Hasini Bobbala in 2027: " + currentWord + ". " + wordLine.textContent;
+    copyText(note, document.getElementById("copy-word-status"), "Copied — send it to Hasini on LinkedIn.");
+  });
+  document.getElementById("copy-caption").addEventListener("click", function(){
+    copyText(document.getElementById("caption-text").textContent.trim(),
+      document.getElementById("copy-caption-status"), "Caption copied — paste it into your LinkedIn or Handshake post.");
+  });
+
+  /* active chapter nav */
+  var navLinks = document.querySelectorAll("nav.chapters a.navlink");
+  if ("IntersectionObserver" in window) {
+    var nio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          navLinks.forEach(function(a){
+            a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id);
+          });
+        }
+      });
+    }, {rootMargin: "-40% 0px -55% 0px"});
+    ["story","timeline","projects","skills","next"].forEach(function(id){
+      var s = document.getElementById(id);
+      if (s) nio.observe(s);
+    });
+  }
+
+  /* hero constellation canvas */
+  var canvas = document.getElementById("stars");
+  if (canvas && !reduced) {
+    var ctx = canvas.getContext("2d");
+    var pts = [], W = 0, H = 0, mouse = {x:-9999, y:-9999};
+    function resize(){
+      var hero = canvas.parentElement;
+      W = canvas.width = hero.clientWidth;
+      H = canvas.height = hero.clientHeight;
+      var n = Math.min(70, Math.floor(W / 18));
+      pts = [];
+      for (var i = 0; i < n; i++) {
+        pts.push({x: Math.random()*W, y: Math.random()*H,
+          vx: (Math.random()-.5)*.25, vy: (Math.random()-.5)*.25,
+          r: Math.random()*1.6 + .6, gold: Math.random() < .4});
+      }
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    canvas.parentElement.addEventListener("pointermove", function(e){
+      var rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left; mouse.y = e.clientY - rect.top;
+    });
+    canvas.parentElement.addEventListener("pointerleave", function(){ mouse.x = -9999; mouse.y = -9999; });
+    var running = true;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(entries){
+        running = entries[0].isIntersecting;
+        if (running) requestAnimationFrame(draw);
+      }).observe(canvas);
+    }
+    function draw(){
+      if (!running) return;
+      ctx.clearRect(0, 0, W, H);
+      pts.forEach(function(p){
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+      });
+      for (var i = 0; i < pts.length; i++) {
+        for (var j = i + 1; j < pts.length; j++) {
+          var a = pts[i], b = pts[j];
+          var dx = a.x - b.x, dy = a.y - b.y;
+          var d = Math.sqrt(dx*dx + dy*dy);
+          if (d < 130) {
+            ctx.strokeStyle = "rgba(79,216,196," + (0.16 * (1 - d/130)) + ")";
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        var p = pts[i];
+        var mdx = p.x - mouse.x, mdy = p.y - mouse.y;
+        var md = Math.sqrt(mdx*mdx + mdy*mdy);
+        if (md < 170) {
+          ctx.strokeStyle = "rgba(227,192,127," + (0.45 * (1 - md/170)) + ")";
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+        ctx.fillStyle = p.gold ? "rgba(227,192,127,.9)" : "rgba(79,216,196,.85)";
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+})();
+</script>
+</body>
+</html>
